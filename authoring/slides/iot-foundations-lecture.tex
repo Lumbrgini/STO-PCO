@@ -8,7 +8,8 @@
 \hypersetup{bookmarksdepth=6}
 \def\insertlecturehead{Course overview}
 
-\begin{document}[with titlepage]
+\begin{document}[without titlepage]
+\CourseTitlePage
 \begingroup
 \date[WS 2026/27]{Winter Semester 2026/27}
 \def\fhfootlineright{Overview \insertframenumber/\inserttotalframenumber\hspace*{2ex}}
@@ -20,7 +21,8 @@
 \subsection[Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32]{Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32}
 \begin{frame}[label=summary-session-01]{Session \getrefnumber{deck:session:sto-session-01} -- Circuits and ESP32}
   \textbf{\SessionOneTitle}\par
-  4 units / 180 minutes\par\medskip
+  7 units / 315 minutes\par
+  \SessionOneAppointments\par\medskip
   \begin{enumerate}
     \item Topic \ref*{deck:topic:blink} · Identify firmware by its on-board blink code and start message
     \item Topic \ref*{deck:topic:divider} · Resistors, LEDs and dividers
@@ -28,38 +30,42 @@
     \item Topic \ref*{deck:topic:button} · Defined inputs, debounce and responsive timing
   \end{enumerate}
   \medskip
-After the four theory topics and a break, complete Exercises \ref*{deck:topic:blink}–\ref*{deck:topic:button} in pairs.
-  Take the kit home for Assignments \ref*{deck:topic:blink}–\ref*{deck:topic:button}.
-  Commit the graded files in your agreed GitHub fork under \code{STO/sessions/session-01/assignments/assignment-1.y/p<PP>/}.
-  Your lecturer uses the course repository's fork list and your pair number.
-  Upload no personal data (GDPR/DSG). Bring the kit back to Session \number\numexpr\getrefnumber{deck:session:sto-session-01}+1\relax.
+  \goal{Use the theory to build and measure in pairs.}
+  \begin{steps}{overview-session}
+    \item Complete Exercises \ref*{deck:topic:blink}–\ref*{deck:topic:button} in pairs after the four topics and break.
+    \item Take the kit home for Assignments \ref*{deck:topic:blink}–\ref*{deck:topic:button}.
+    \item Commit the graded files under \code{STO/sessions/session-01/assignments/assignment-1.y/p<PP>/} in your agreed GitHub fork.
+      Upload no personal data (GDPR/DSG).
+      \expect{Your lecturer finds your files through the course repository's fork list and your pair number.}
+    \item Bring the kit back to Session \number\numexpr\getrefnumber{deck:session:sto-session-01}+1\relax.
+  \end{steps}
   \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-01}{Session \getrefnumber{deck:session:sto-session-01} plan}
   \quad\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-01/README.md}{Start Session \getrefnumber{deck:session:sto-session-01}}
 \end{frame}
 \begin{frame}[label=detail-session-01]{From a changed program to a physical observation}
-  A small indicator is useful only when its behaviour matches the program you
-  believe is running.
-  \begin{itemize}
-    \item Use the ESP32 build, upload and serial workflow to identify that program
-      and count the on-board LED blink code and read the matching start message.
-      In Exercise \ref*{deck:exercise:divider} you wire your own LED and choose its resistor.
-    \item Predict resistor currents and divider voltages with Ohm's and
-      Kirchhoff's laws; compare the calculation, meter and ADC reading.
-    \item Record capacitor charging and discharging. Separate a changed RC time
-      constant from a changed sampling interval.
-    \item Compare pull-ups, raw button edges, RC/Schmitt conditioning and software
-      debounce; explain why blocking delays affect responsiveness.
-  \end{itemize}
-  \medskip
-  Keep voltage comparisons and labelled response curves in your session notebook.
-  Use the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session \getrefnumber{deck:session:sto-session-01} deck} for theory, wiring and notebook checkpoints.
+  \goal{Check that each physical result matches what your program is meant to do.}
+  \begin{steps}{overview-session}
+    \item Identify the program with the ESP32 build, upload and serial workflow.
+    \item Count the on-board LED blink code.
+    \item Read the matching start message.
+    \item Wire your own LED in Exercise \ref*{deck:exercise:divider} with a resistor you choose.
+    \item Predict resistor currents and divider voltages with Ohm's and Kirchhoff's laws.
+    \item Compare calculation, meter and ADC reading.
+    \item Record capacitor charging and discharging.
+    \item Separate a change in RC time constant from a change in sample interval.
+    \item Compare pull-ups, raw edges, RC/Schmitt conditioning and software debounce.
+    \item Explain why blocking delays affect responsiveness.
+    \item Keep voltage comparisons and labelled response curves in your notebook.
+    \item Use the \CourseLink{\CoursePDFRoot STO/sessions/session-01/session-01.pdf}{Session \getrefnumber{deck:session:sto-session-01} deck} for theory, wiring and notebook checkpoints.
+  \end{steps}
 \end{frame}
 
 
 \subsection[Session 2 -- Sensor interfaces]{Session 2 -- Sensor interfaces}
 \begin{frame}[label=summary-session-02]{Session 2 -- Sensor interfaces}
   \textbf{Sensor interfaces and trustworthy measurements}\par
-  3 units / 135 minutes\par\medskip
+  3 units / 135 minutes\par
+  Tue, 15 Dec 2026, 13:00–15:25\par\medskip
   \begin{enumerate}
     \item Analog acquisition, calibration and noise
     \item I2C addresses, pull-ups and sensor access
@@ -68,28 +74,26 @@ After the four theory topics and a break, complete Exercises \ref*{deck:topic:bl
   \medskip
 Choose an interface and distinguish valid measurements from communication faults.
   \par\medskip\small\CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/planning/special-topics.md\#sto-session-02}{Session 2 plan}
-  \quad Teaching material planned.
+    \quad \CourseLink{https://github.com/VOC-FH/STO-PCO/blob/main/STO/sessions/session-02/README.md}{Start Session 2}
 \end{frame}
 \begin{frame}[label=detail-session-02]{From a sensor connection to a credible reading}
   Two displays can disagree even when both devices communicate successfully.
   \begin{itemize}
     \item Convert ADC counts into voltage and physical units. Compare a reference,
       calibration and averaging without confusing resolution with accuracy.
-    \item Inspect I2C addressing, SDA/SCL pull-ups and register access. Diagnose
-      a missing device separately from a plausible but incorrect measurement.
-    \item Contrast SPI clocking and chip select with UART baud rate and framing
-      through prepared exchanges on the ESP32.
+    \item Read BH1750 illuminance over I2C. Compare its trend with the LDR index and distinguish a missed reply from a valid zero.
+    \item Read a course badge over SPI. Verify checksum and freshness on the buoy's GT-U7 UART link, with a one-board loopback available.
   \end{itemize}
   \medskip
-  The planned exercises develop a justified interface choice, a reference comparison and
-  evidence locating an intentional communication fault.
+  Use the kit at home to compare sensor readings and document how each link fails.
 \end{frame}
 
 
 \subsection[Session 3 -- Networks and dashboards]{Session 3 -- Networks and dashboards}
 \begin{frame}[label=summary-session-03]{Session 3 -- Networks and dashboards}
   \textbf{Networks, services, and data presentation}\par
-  3 units / 135 minutes\par\medskip
+  3 units / 135 minutes\par
+  Thu, 14 Jan 2027, 09:40–12:05\par\medskip
   \begin{enumerate}
     \item Network addressing, DNS, UDP/TCP and diagnosis
     \item HTTP/JSON and a small SNode.C service
@@ -121,7 +125,8 @@ Trace a physical change into storage and the browser, including stale data.
 \subsection[Session 4 -- Messaging and trust]{Session 4 -- Messaging and trust}
 \begin{frame}[label=summary-session-04]{Session 4 -- Messaging and trust}
   \textbf{Messaging, observed state, and trusted connections}\par
-  3 units / 135 minutes\par\medskip
+  3 units / 135 minutes\par
+  Tue, 19 Jan 2027, 13:00–15:25\par\medskip
   \begin{enumerate}
     \item MQTT publish/subscribe
     \item Delivery, retained data, availability and observed state
@@ -152,7 +157,8 @@ Explain what message delivery proves and verify who may access the service.
 \subsection[Session 5 -- Radio and AI access]{Session 5 -- Radio and AI access}
 \begin{frame}[label=summary-session-05]{Session 5 -- Radio and AI access}
   \textbf{Radio, LoRaWAN, and application integration}\par
-  3 units / 135 minutes\par\medskip
+  3 units / 135 minutes\par
+  Tue, 26 Jan 2027, 09:40–12:05\par\medskip
   \begin{enumerate}
     \item LoRa radio and compact payloads
     \item Prepared LoRaWAN uplink, decoding and downlink
@@ -183,7 +189,8 @@ Trace remote measurements and check an AI answer against returned device evidenc
 \subsection[Session 6 -- Actuation, energy and design]{Session 6 -- Actuation, energy and design}
 \begin{frame}[label=summary-session-06]{Session 6 -- Actuation, energy and design}
   \textbf{Actuation, energy, and design choices}\par
-  3 units / 135 minutes\par\medskip
+  3 units / 135 minutes\par
+  Tue, 2 Feb 2027, to be announced\par\medskip
   \begin{enumerate}
     \item Actuation and local control
     \item Energy, duty cycle and sleep
